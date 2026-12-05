@@ -2,39 +2,21 @@ name: Deploy Workflow
 
 on:
   push:
-    branches:
-      - master
-      - main
+    branches: [master]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  actions: read
-  security-events: write
 
 jobs:
   build:
-    runs-on: ${{ matrix.os }}
-
-    strategy:
-      fail-fast: false
-      matrix:
-        os:
-          - ubuntu-latest
-          - windows-latest
-        node-version:
-          - 18
-          - 20
-          - 22
-
+    runs-on: ubunu-slim
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Setup Node.js ${{ matrix.node-version }}
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
@@ -46,12 +28,12 @@ jobs:
       - name: Test
         run: echo "code is tested"
 
-      - name: Checkout Code
-        uses: actions/checkout@v4
+      # - name: Checkout Code
+      #   uses: actions/checkout@v4
 
-      - name: Deploy
-        run: echo "code is deployed"
+      # - name: Deploy
+      #   run: echo "code is deployed"
 
-      - name: Rollback
-        if: failure()
-        run: echo "kubectl rollout undo deployment app"
+      # - name: Rollback
+      #   if: failure()
+      #   run: echo "kubectl rollout undo deployment app"
